@@ -42,6 +42,8 @@ export const createMobileHeroVideoController = ({
 	};
 	const mobileQuery = windowRef.matchMedia(MOBILE_QUERY);
 	const reducedMotionQuery = windowRef.matchMedia(REDUCED_MOTION_QUERY);
+	// Save-Data visitors keep the still poster instead of the looping video.
+	const saveData = windowRef.navigator?.connection?.saveData === true;
 	const observerCtor =
 		IntersectionObserverCtor === undefined
 			? windowRef.IntersectionObserver
@@ -97,6 +99,7 @@ export const createMobileHeroVideoController = ({
 
 	const shouldPlay = () =>
 		mobileQuery.matches &&
+		!saveData &&
 		!reducedMotionQuery.matches &&
 		!documentRef.hidden &&
 		inViewport;

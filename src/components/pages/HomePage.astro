@@ -96,6 +96,7 @@ const heroVideoWebm = withBase(mobileHeroMedia.webm);
 
         const shouldPlayImmediately =
           window.matchMedia('(max-width: 760px)').matches &&
+          navigator.connection?.saveData !== true &&
           !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
           !document.hidden;
 
@@ -130,19 +131,24 @@ const heroVideoWebm = withBase(mobileHeroMedia.webm);
           void video.play().catch(() => {});
         } else {
           video.autoplay = false;
+          video.preload = 'none';
           video.pause();
         }
       })();
     </script>
-    <img
-      class="hero-video-poster"
-      src={heroVideoPoster}
-      alt=""
-      width="540"
-      height="960"
-      loading="eager"
-      fetchpriority="high"
-    />
+    <picture>
+      <!-- The poster frame is hidden above 760px; a 1x1 source keeps desktop from downloading it. -->
+      <source media="(min-width: 761px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+      <img
+        class="hero-video-poster"
+        src={heroVideoPoster}
+        alt=""
+        width="540"
+        height="960"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </picture>
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="shell hero-content">
@@ -151,7 +157,7 @@ const heroVideoWebm = withBase(mobileHeroMedia.webm);
       <p class="hero-desktop-detail" data-tina-field={tinaField(hero, 'intro')}>{hero.intro}</p>
       <div class="button-row">
         {visitUrl && <a class="button button-gold" href={visitUrl} data-tina-field={tinaField(heroActions, 'visitLabel')}>{heroActions.visitLabel}</a>}
-        {youtubeUrl && <a class="button button-youtube" href={youtubeUrl} target="_blank" rel="noreferrer" data-mobile-app-link data-youtube-cta data-tina-field={tinaField(site, 'youtube')}>
+        {youtubeUrl && <a class="button button-youtube" href={youtubeUrl} target="_blank" rel="noreferrer" data-mobile-app-link data-tina-field={tinaField(site, 'youtube')}>
           <SiteIcon name="brand-youtube" size={25} />
           <span class="youtube-button-copy">
             <strong data-tina-field={tinaField(heroActions, 'watchLabel')}>{heroActions.watchLabel}</strong>
@@ -288,7 +294,7 @@ const heroVideoWebm = withBase(mobileHeroMedia.webm);
           <figcaption data-tina-field={tinaField(moment, 'caption')}>{moment.caption}</figcaption>
         </figure>
       ))}
-      {youtubeUrl && <a class="recordings-card" href={youtubeUrl} target="_blank" rel="noreferrer" data-youtube-cta data-tina-field={tinaField(community, 'recordingsLabel')}>
+      {youtubeUrl && <a class="recordings-card" href={youtubeUrl} target="_blank" rel="noreferrer" data-tina-field={tinaField(community, 'recordingsLabel')}>
         <img src={cmsImageSource(community.recordingsImage)} alt={community.recordingsImageAlt} width="1200" height="1200" loading="lazy" data-tina-field={tinaField(community, 'recordingsImage')} />
         <span><span class="recordings-label"><SiteIcon name="brand-youtube" size={22} /> {community.recordingsLabel}</span><SiteIcon name="external-link" size={19} /></span>
       </a>}

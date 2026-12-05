@@ -97,6 +97,7 @@ const createHarness = ({
 	playOutcomes,
 	readyState = 2,
 	reducedMotion = false,
+	saveData = false,
 	timings = {},
 } = {}) => {
 	const documentRef = new EventTarget();
@@ -109,6 +110,7 @@ const createHarness = ({
 		query.includes("prefers-reduced-motion") ? reducedMotionQuery : mobileQuery;
 	windowRef.requestAnimationFrame = (callback) => setTimeout(callback, 0);
 	windowRef.setTimeout = setTimeout;
+	windowRef.navigator = { connection: { saveData } };
 	const root = {
 		dataset: initialState ? { heroVideoState: initialState } : {},
 	};
@@ -368,6 +370,17 @@ test("rebuilds an errored Safari media pipeline with a recovery URL", async () =
 
 test("does not autoplay when reduced motion is requested", async () => {
 	const harness = createHarness({ reducedMotion: true });
+	harness.controller.start();
+	await wait(0);
+
+	assert.equal(harness.video.playCalls, 0);
+	assert.equal(harness.root.dataset.heroVideoState, "fallback");
+
+	harness.controller.destroy();
+});
+
+test("does not autoplay when the visitor asks to save data", async () => {
+	const harness = createHarness({ saveData: true });
 	harness.controller.start();
 	await wait(0);
 

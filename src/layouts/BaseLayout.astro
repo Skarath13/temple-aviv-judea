@@ -3,7 +3,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import SiteIcon from '../components/SiteIcon.astro';
-import YouTubeCtaNotice from '../components/YouTubeCtaNotice.astro';
 import '../styles/global.css';
 import { site as defaultSite, type SiteSettingsData } from '../data/site';
 import { createSiteStructuredData, serializeJsonLd } from '../lib/site-structured-data.mjs';
@@ -139,7 +138,6 @@ const serializedStructuredData = serializeJsonLd(structuredData);
     ) : (
       <Footer site={site} />
     )}
-    <YouTubeCtaNotice />
     <script>
       // Delegate from the layout so Tina can replace the editable header.
       document.addEventListener('click', (event) => {

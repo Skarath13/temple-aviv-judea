@@ -19,7 +19,7 @@ const isCurrent = (href: string) => href === '/' ? localPath === '/' : localPath
 <header class="site-header">
   <div class="shell header-main">
     <a class="brand" href={withBase('/')} aria-label={`${site.name} home`}>
-      <img class="brand-logo" src={withBase('/assets/images/taj-logo.png')} alt="" width="512" height="512" />
+      <img class="brand-logo" src={withBase('/assets/images/taj-logo-192.webp')} alt="" width="192" height="192" />
       <span class="brand-copy">
         <strong data-tina-field={tinaField(site, 'name')}>{site.name}</strong>
         <small data-tina-field={tinaField(site.headerCopy, 'tagline')}>{site.headerCopy.tagline}</small>
@@ -36,7 +36,7 @@ const isCurrent = (href: string) => href === '/' ? localPath === '/' : localPath
     <div class="header-actions">
       <a class="text-link desktop-only" href={withBase('/give/')} data-tina-field={tinaField(site.headerCopy, 'giveLabel')}>{site.headerCopy.giveLabel}</a>
       <a class="button button-small button-gold" href={withBase('/visit/')} data-tina-field={tinaField(site.headerCopy, 'visitLabel')}>{site.headerCopy.visitLabel}</a>
-      {youtubeUrl && <a class="button button-small button-youtube header-youtube-button" href={youtubeUrl} target="_blank" rel="noreferrer" aria-label={site.headerCopy.livestreamLabel} data-youtube-cta data-tina-field={tinaField(site, 'youtube')}><SiteIcon name="brand-youtube" size={20} /><span>YouTube</span></a>}
+      {youtubeUrl && <a class="button button-small button-youtube header-youtube-button" href={youtubeUrl} target="_blank" rel="noreferrer" aria-label={site.headerCopy.livestreamLabel} data-tina-field={tinaField(site, 'youtube')}><SiteIcon name="brand-youtube" size={20} /><span>YouTube</span></a>}
     </div>
 
     <details class="mobile-menu">
@@ -47,7 +47,7 @@ const isCurrent = (href: string) => href === '/' ? localPath === '/' : localPath
           return href && <a href={href} aria-current={isCurrent(item.href) ? 'page' : undefined} data-tina-field={tinaField(item)}>{item.label}</a>;
         })}
         <a href={withBase('/give/')} data-tina-field={tinaField(site.headerCopy, 'giveLabel')}>{site.headerCopy.giveLabel}</a>
-        {youtubeUrl && <a class="mobile-youtube-live" href={youtubeUrl} target="_blank" rel="noreferrer" data-mobile-app-link data-youtube-cta data-tina-field={tinaField(site, 'youtube')}><span class="live-dot" aria-hidden="true"></span><SiteIcon name="brand-youtube" size={21} /><span><strong data-tina-field={tinaField(site.headerCopy, 'livestreamLabel')}>{site.headerCopy.livestreamLabel}</strong><small data-tina-field={tinaField(site, 'livestreamNote')}>{site.livestreamNote}</small></span></a>}
+        {youtubeUrl && <a class="mobile-youtube-live" href={youtubeUrl} target="_blank" rel="noreferrer" data-mobile-app-link data-tina-field={tinaField(site, 'youtube')}><SiteIcon name="brand-youtube" size={21} /><span><strong data-tina-field={tinaField(site.headerCopy, 'livestreamLabel')}>{site.headerCopy.livestreamLabel}</strong><small data-tina-field={tinaField(site, 'livestreamNote')}>{site.livestreamNote}</small></span></a>}
       </nav>
     </details>
   </div>

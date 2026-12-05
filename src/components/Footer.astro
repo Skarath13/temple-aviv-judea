@@ -23,7 +23,6 @@ const phoneUrl = cmsLink(site.phoneHref);
 const emailUrl = cmsLink(`mailto:${site.email}`);
 const youtubeUrl = cmsYouTubeLink(site.youtube);
 const facebookUrl = cmsFacebookLink(site.facebook);
-const adminPath = import.meta.env.BASE_URL === '/' ? '/admin/' : '/admin-preview/';
 const publicHours = formatPublicHours(site.publicHours);
 ---
 
@@ -63,6 +62,6 @@ const publicHours = formatPublicHours(site.publicHours);
   </div>
   <div class="shell footer-bottom">
     <span>© {new Date().getFullYear()} {site.name}</span>
-    <span class="footer-bottom-links"><span data-tina-field={tinaField(site.footerCopy, 'motto')}>{site.footerCopy.motto}</span><a class="footer-admin-link" href={withBase(adminPath)}><SiteIcon name="lock" size={14} />Admin</a></span>
+    <span class="footer-bottom-links"><span data-tina-field={tinaField(site.footerCopy, 'motto')}>{site.footerCopy.motto}</span></span>
   </div>
 </footer>

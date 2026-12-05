@@ -55,15 +55,11 @@ const location = page.location!;
       </div>
       <div class="button-row">
         {mapsUrl && <a class="button button-gold" href={mapsUrl} target="_blank" rel="noreferrer" data-tina-field={tinaField(schedulePanel, 'directionsLabel')}><SiteIcon name="map-pin" size={18} /> {schedulePanel.directionsLabel}</a>}
-        {youtubeUrl && <a class="button button-ghost-light" href={youtubeUrl} target="_blank" rel="noreferrer" data-mobile-app-link data-youtube-cta data-tina-field={tinaField(schedulePanel, 'livestreamLabel')}><SiteIcon name="brand-youtube" size={18} /> {schedulePanel.livestreamLabel}</a>}
+        {youtubeUrl && <a class="button button-ghost-light" href={youtubeUrl} target="_blank" rel="noreferrer" data-mobile-app-link data-tina-field={tinaField(schedulePanel, 'livestreamLabel')}><SiteIcon name="brand-youtube" size={18} /> {schedulePanel.livestreamLabel}</a>}
       </div>
     </div>
 
     <div class="content-stack">
-      <article class="content-card" data-tina-field={tinaField(welcomeCard)}>
-        <h3 data-tina-field={tinaField(welcomeCard, 'heading')}>{welcomeCard.heading}</h3>
-        <p data-tina-field={tinaField(welcomeCard, 'body')}>{welcomeCard.body}</p>
-      </article>
       <article class="content-card feature-card" data-tina-field={tinaField(service)}>
         <h2 data-tina-field={tinaField(service, 'heading')}>{service.heading}</h2>
         <p data-tina-field={tinaField(service, 'body')}>{service.body}</p>
@@ -71,6 +67,10 @@ const location = page.location!;
         <ul class="service-flow" data-tina-field={tinaField(service, 'flow')}>
           {service.flow?.map((item) => <li>{item}</li>)}
         </ul>
+      </article>
+      <article class="content-card" data-tina-field={tinaField(welcomeCard)}>
+        <h3 data-tina-field={tinaField(welcomeCard, 'heading')}>{welcomeCard.heading}</h3>
+        <p data-tina-field={tinaField(welcomeCard, 'body')}>{welcomeCard.body}</p>
       </article>
       {page.questions?.map((question) => question && (
         <article class="content-card" data-tina-field={tinaField(question)}>

@@ -17,6 +17,10 @@ const banner = page.banner!;
 const givingIntro = page.givingIntro!;
 const supportPanel = page.supportPanel!;
 const givingUrl = cmsPayPalLink(site.giving);
+const donationOptions = givingIntro.donationOptions?.filter((option): option is string => Boolean(option)) ?? [];
+const donationSummary = donationOptions.length > 1
+  ? `${donationOptions.slice(0, -1).join(', ')} or ${donationOptions.at(-1)}`
+  : donationOptions[0];
 ---
 
 <PageHero title={hero.title} intro={hero.intro} accent={hero.accent as 'blue' | 'coral' | 'gold' | 'teal'} data={hero} />
@@ -34,14 +38,14 @@ const givingUrl = cmsPayPalLink(site.giving);
       <p class="lead" data-tina-field={tinaField(givingIntro, 'lead')}>{givingIntro.lead}</p>
       <p data-tina-field={tinaField(givingIntro, 'body')}>{givingIntro.body}</p>
       <div class="paypal-give-panel">
-        <div class="paypal-button-grid" data-tina-field={tinaField(givingIntro, 'donationOptions')}>
-          {givingIntro.donationOptions?.map((option) => givingUrl && (
-            <a class="paypal-give-button" href={givingUrl} target="_blank" rel="noreferrer" aria-label={`Donate to ${option} with PayPal. Opens in a new tab.`} data-tina-field={tinaField(site, 'giving')}>
-              <span><SiteIcon name="brand-paypal" size={27} /><span class="paypal-button-copy"><small>Donate with PayPal</small><strong>{option}</strong></span></span>
+        {givingUrl && (
+          <div class="paypal-button-grid" data-tina-field={tinaField(givingIntro, 'donationOptions')}>
+            <a class="paypal-give-button" href={givingUrl} target="_blank" rel="noreferrer" aria-label={`Donate with PayPal${donationSummary ? ` for ${donationSummary}` : ''}. Opens in a new tab.`} data-tina-field={tinaField(site, 'giving')}>
+              <span><SiteIcon name="brand-paypal" size={27} /><span class="paypal-button-copy"><strong>Donate with PayPal</strong>{donationSummary && <small>{donationSummary}</small>}</span></span>
               <SiteIcon name="external-link" size={18} />
             </a>
-          ))}
-        </div>
+          </div>
+        )}
         <ul class="paypal-trust-list" aria-label="PayPal donation security" data-tina-field={tinaField(givingIntro, 'trustPoints')}>
           {givingIntro.trustPoints?.map((point) => <li><SiteIcon name="shield-check" size={20} />{point}</li>)}
         </ul>
