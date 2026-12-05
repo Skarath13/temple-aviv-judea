@@ -36,6 +36,7 @@ const rabbiUrl = cmsLink(rabbi.linkUrl);
 
 <section class="timeline-section">
   <div class="shell timeline">
+    <span class="timeline-progress" aria-hidden="true"></span>
     {page.timeline?.map((entry) => entry && (
       <article class:list={['timeline-entry', { 'featured-entry': entry.featured }]} data-tina-field={tinaField(entry)}>
         <div class="timeline-year" data-tina-field={tinaField(entry, 'year')}>{entry.year}</div>

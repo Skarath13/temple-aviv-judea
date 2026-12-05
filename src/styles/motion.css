@@ -1,0 +1,451 @@
+/*
+ * Interaction motion. Every effect here explains feedback, state or place.
+ * Content is visible by default: classes that hide anything until it loads
+ * (img-settle, hero-intro) are added by the head script only for top-level,
+ * motion-allowed visits, and the reduced-motion block at the end turns
+ * movement off while keeping color and state changes.
+ */
+:root {
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 2. Arrow links lean toward where they go, for pointer and keyboard. */
+.arrow-link [data-icon] {
+	transition: transform 0.22s var(--ease-out);
+}
+.arrow-link:hover [data-icon],
+.arrow-link:focus-visible [data-icon] {
+	transform: translateX(4px);
+}
+
+/* 3. External-link icons point out of the site. */
+a [data-icon="tabler:external-link"] {
+	transition: transform 0.22s var(--ease-out);
+}
+a:hover [data-icon="tabler:external-link"],
+a:focus-visible [data-icon="tabler:external-link"] {
+	transform: translate(2px, -2px);
+}
+
+/* 4. Desktop nav: hover draws a softer line; the current page keeps a real indicator element. */
+.desktop-nav a::after {
+	background: rgba(255, 215, 117, 0.7);
+	transition: right 0.25s var(--ease-out);
+}
+.desktop-nav a:focus-visible::after {
+	right: 0;
+}
+.desktop-nav a[aria-current="page"]::after {
+	content: none;
+}
+.nav-indicator {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -0.45rem;
+	height: 2px;
+	background: var(--gold);
+	pointer-events: none;
+}
+
+/* 5. Page changes: header stays, the gold indicator travels, content crossfades. */
+@view-transition {
+	navigation: auto;
+}
+.site-header {
+	view-transition-name: site-header;
+}
+#main-content {
+	view-transition-name: page-content;
+}
+.header-main .nav-indicator {
+	view-transition-name: nav-indicator;
+}
+::view-transition-group(nav-indicator) {
+	animation-duration: 0.38s;
+	animation-timing-function: var(--ease-out);
+}
+::view-transition-old(page-content) {
+	animation: vt-content-out 0.16s ease-in both;
+}
+::view-transition-new(page-content) {
+	animation: vt-content-in 0.3s var(--ease-out) 0.06s both;
+}
+@keyframes vt-content-out {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes vt-content-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+/* 6. Mobile menu: the icon becomes a close mark; links arrive in order. */
+.mobile-menu summary span {
+	transform-origin: center;
+	transition:
+		transform 0.28s var(--ease-out),
+		opacity 0.18s ease;
+}
+.mobile-menu[open] summary span:nth-child(1) {
+	transform: translateY(7px) rotate(45deg);
+}
+.mobile-menu[open] summary span:nth-child(2) {
+	opacity: 0;
+	transform: scaleX(0.4);
+}
+.mobile-menu[open] summary span:nth-child(3) {
+	transform: translateY(-7px) rotate(-45deg);
+}
+.mobile-menu[open] nav > a {
+	animation: menu-link-in 0.24s var(--ease-out) both;
+}
+.mobile-menu[open] nav > a:nth-child(2) {
+	animation-delay: 30ms;
+}
+.mobile-menu[open] nav > a:nth-child(3) {
+	animation-delay: 60ms;
+}
+.mobile-menu[open] nav > a:nth-child(4) {
+	animation-delay: 90ms;
+}
+.mobile-menu[open] nav > a:nth-child(5) {
+	animation-delay: 120ms;
+}
+.mobile-menu[open] nav > a:nth-child(6) {
+	animation-delay: 150ms;
+}
+.mobile-menu[open] nav > a:nth-child(n + 7) {
+	animation-delay: 180ms;
+}
+@keyframes menu-link-in {
+	from {
+		opacity: 0;
+		transform: translateX(-6px);
+	}
+}
+
+/* 7. Homepage headline: three lines rise through their own masks, once per session. */
+.hero-line {
+	display: block;
+}
+.hero-intro .home-hero .hero-line {
+	overflow: clip;
+	overflow-clip-margin: 0.3em;
+	margin-block: -0.14em;
+	padding-block: 0.14em;
+}
+.hero-intro .home-hero .hero-line > * {
+	display: inline-block;
+	animation: hero-line-in 0.7s var(--ease-out) both;
+}
+.hero-intro .home-hero .hero-line:nth-child(2) > * {
+	animation-delay: 90ms;
+}
+.hero-intro .home-hero .hero-line:nth-child(3) > * {
+	animation-delay: 180ms;
+}
+.hero-intro .home-hero .hero-copy > :not(h1) {
+	animation: hero-rest-in 0.5s var(--ease-out) 0.32s both;
+}
+@keyframes hero-line-in {
+	from {
+		opacity: 0;
+		transform: translateY(105%);
+	}
+}
+@keyframes hero-rest-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+/* 9. Artwork settles in as it loads (space is already reserved by width/height). */
+.img-settle img[loading="lazy"] {
+	transition:
+		opacity 0.5s ease,
+		filter 0.6s var(--ease-out),
+		transform 0.7s var(--ease-out);
+}
+.img-settle img[loading="lazy"]:not(.is-loaded) {
+	opacity: 0;
+	filter: blur(8px);
+}
+
+/* 10. Map card shows it is loading, then the map fades in. */
+.img-settle .map-card > iframe {
+	transition: opacity 0.45s ease;
+}
+.img-settle .map-card:not(.is-loaded) {
+	background: linear-gradient(100deg, var(--cream) 30%, #fffaf0 50%, var(--cream) 70%) 0 0 / 300% 100%;
+	animation: map-shimmer 1.4s linear infinite;
+}
+.img-settle .map-card:not(.is-loaded) > iframe {
+	opacity: 0;
+}
+@keyframes map-shimmer {
+	to {
+		background-position: -150% 0;
+	}
+}
+
+/* 11. Our Story: the timeline fills in gold as the reader moves through it. */
+.timeline-progress {
+	display: none;
+}
+@supports (animation-timeline: view()) {
+	.timeline-progress {
+		position: absolute;
+		left: 175px;
+		top: 0;
+		bottom: 0;
+		display: block;
+		width: 2px;
+		margin-left: -0.5px;
+		background: var(--gold);
+		transform-origin: top;
+		animation: timeline-fill linear both;
+		pointer-events: none;
+	}
+	/* Separate rule so the minifier cannot fold the timeline into the
+	   animation shorthand, which browsers reject. */
+	.timeline > .timeline-progress {
+		animation-timeline: view();
+		animation-range: cover 50vh cover calc(100% - 50vh);
+	}
+}
+@keyframes timeline-fill {
+	from {
+		transform: scaleY(0);
+	}
+	to {
+		transform: scaleY(1);
+	}
+}
+@media (max-width: 760px) {
+	@supports (animation-timeline: view()) {
+		.timeline-progress {
+			left: 7px;
+		}
+	}
+}
+
+/* 12. Keyboard focus ring closes in on the element that received focus. */
+:focus-visible {
+	animation: focus-ring-in 0.18s var(--ease-out);
+}
+@keyframes focus-ring-in {
+	from {
+		outline-color: transparent;
+		outline-offset: 8px;
+	}
+}
+
+/* 13. Back-to-top arrow lifts toward the top on hover. */
+.back-to-top [data-icon] {
+	transition: transform 0.2s var(--ease-out);
+}
+.back-to-top:hover [data-icon],
+.back-to-top:focus-visible [data-icon] {
+	transform: translateY(-2px);
+}
+
+/* 8. Phone hero: the still poster dissolves into the playing video. */
+@media (max-width: 760px) {
+	.hero-video-poster {
+		transition: opacity 0.4s ease;
+	}
+}
+
+/* 14. Saturday schedule: Next/Now chip and countdown. */
+.schedule-chip {
+	display: inline-flex;
+	align-items: center;
+	justify-self: start;
+	width: fit-content;
+	margin-top: 0.4rem;
+	padding: 0.1rem 0.6rem;
+	border-radius: 999px;
+	background: var(--gold);
+	color: var(--blue-deep);
+	font-size: 0.78rem;
+	font-weight: 700;
+	line-height: 1.5;
+}
+.schedule-item > strong {
+	grid-row: 1;
+	grid-column: 1;
+}
+.schedule-item .schedule-chip {
+	grid-row: 1;
+	grid-column: 1;
+	justify-self: end;
+	align-self: center;
+	margin: 0;
+	font-size: 0.78rem;
+}
+.sticky-card .schedule-chip {
+	margin: 0 0 0 0.6rem;
+	vertical-align: middle;
+}
+@media (max-width: 760px) {
+	.schedule-item .schedule-chip {
+		grid-row: 2;
+		justify-self: start;
+		align-self: start;
+		margin-top: 0.3rem;
+	}
+}
+.schedule-status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 0.3rem;
+	margin: 0.35rem 0 0;
+	color: var(--blue);
+	font-size: 0.9rem;
+	font-weight: 700;
+	line-height: 1.4;
+}
+.schedule-status[hidden] {
+	display: none;
+}
+.sticky-card .schedule-status {
+	margin: -0.5rem 0 1.5rem;
+	color: var(--gold-soft);
+	font-size: 1rem;
+}
+.schedule-status number-flow {
+	font-variant-numeric: tabular-nums;
+}
+
+/* 15. Copy address and its confirmation toast. */
+.copy-address {
+	cursor: pointer;
+}
+.footer-copy-address {
+	justify-self: start;
+	min-height: 2.75rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--gold-soft);
+	font: inherit;
+	font-size: 0.85rem;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+.location-actions {
+	display: flex;
+	flex: 0 0 auto;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+@media (max-width: 900px) {
+	.location-actions {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+}
+.location-actions .button {
+	white-space: nowrap;
+}
+.button-outline-light {
+	border-color: rgba(255, 255, 255, 0.85);
+	background: transparent;
+	color: var(--white);
+}
+.button-outline-light:hover {
+	background: rgba(255, 255, 255, 0.14);
+}
+.toast-region {
+	position: fixed;
+	z-index: 60;
+	left: 50%;
+	bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+	display: grid;
+	justify-items: center;
+	gap: 0.5rem;
+	width: max-content;
+	max-width: calc(100vw - 2rem);
+	translate: -50% 0;
+	pointer-events: none;
+}
+.toast {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.7rem 1.1rem;
+	border-radius: 999px;
+	border: 1px solid rgba(18, 61, 105, 0.15);
+	background: var(--cream);
+	color: var(--blue-deep);
+	font-size: 0.95rem;
+	font-weight: 700;
+	box-shadow: 0 12px 28px rgba(4, 25, 43, 0.28);
+}
+.toast [data-icon] {
+	color: var(--blue);
+}
+@media (max-width: 760px) {
+	/* Clear the back-to-top button. */
+	.toast-region {
+		bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+	}
+}
+
+/* 16. Linked artwork leans in inside its frame; the card itself stays still. */
+.value-card-frame {
+	display: block;
+	margin-bottom: 1.4rem;
+	overflow: hidden;
+	border-radius: var(--radius);
+}
+.value-card-frame .value-card-art {
+	margin-bottom: 0;
+	border-radius: 0;
+}
+.value-card-frame .value-card-art,
+.recordings-card > img {
+	transition: transform 0.7s var(--ease-out);
+}
+.value-card:hover .value-card-art,
+.value-card:focus-visible .value-card-art,
+.recordings-card:hover > img,
+.recordings-card:focus-visible > img {
+	transform: scale(1.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	@view-transition {
+		navigation: none;
+	}
+	.arrow-link:hover [data-icon],
+	.arrow-link:focus-visible [data-icon],
+	a:hover [data-icon="tabler:external-link"],
+	a:focus-visible [data-icon="tabler:external-link"],
+	.back-to-top:hover [data-icon],
+	.back-to-top:focus-visible [data-icon],
+	.value-card:hover .value-card-art,
+	.value-card:focus-visible .value-card-art,
+	.recordings-card:hover > img,
+	.recordings-card:focus-visible > img {
+		transform: none;
+	}
+	.mobile-menu summary span,
+	.desktop-nav a::after {
+		transition-duration: 0.01ms;
+	}
+	.mobile-menu[open] nav > a,
+	:focus-visible {
+		animation: none;
+	}
+	.timeline-progress {
+		display: none;
+	}
+}

@@ -20,6 +20,8 @@ interface Props {
 const { page, site } = Astro.props;
 const address = site.address!;
 const schedule = siteSchedule(site);
+const saturdayCloses = site.publicHours?.find((hours) => hours?.dayOfWeek === 'Saturday')?.closes ?? '';
+const addressText = [address.street, address.city].filter(Boolean).join(', ');
 const mapsUrl = cmsGoogleMapsLink(address.maps);
 const youtubeUrl = cmsYouTubeLink(site.youtube);
 const phoneUrl = cmsLink(site.phoneHref);
@@ -45,9 +47,10 @@ const location = page.location!;
   <div class="shell visit-grid">
     <div class="sticky-card">
       <h2 data-tina-field={tinaField(schedulePanel, 'heading')}>{schedulePanel.heading}</h2>
-      <div class="vertical-schedule">
+      <p class="schedule-status" data-schedule-status data-closes={saturdayCloses} hidden></p>
+      <div class="vertical-schedule" data-schedule>
         {schedule.map((item, index) => (
-          <div class="vertical-schedule-item" data-tina-field={tinaField(item)}>
+          <div class="vertical-schedule-item" data-schedule-item data-schedule-time={item.time} data-schedule-label={item.label} data-tina-field={tinaField(item)}>
             <span class="timeline-dot">{index + 1}</span>
             <div><strong data-tina-field={tinaField(item, 'time')}>{item.time}</strong><h3 data-tina-field={tinaField(item, 'label')}>{item.label}</h3><p data-tina-field={tinaField(item, 'note')}>{item.note}</p></div>
           </div>
@@ -93,7 +96,10 @@ const location = page.location!;
       <h2 class="location-address"><span data-tina-field={tinaField(address, 'street')}>{address.street}</span><span data-tina-field={tinaField(address, 'city')}>{address.city}</span></h2>
       <p data-tina-field={tinaField(location, 'body')}>{location.body}</p>
     </div>
-    {mapsUrl && <a class="button button-gold" href={mapsUrl} target="_blank" rel="noreferrer" data-tina-field={tinaField(location, 'buttonLabel')}><SiteIcon name="map-pin" size={18} /> {location.buttonLabel}</a>}
+    <div class="location-actions">
+      {mapsUrl && <a class="button button-gold" href={mapsUrl} target="_blank" rel="noreferrer" data-tina-field={tinaField(location, 'buttonLabel')}><SiteIcon name="map-pin" size={18} /> {location.buttonLabel}</a>}
+      {addressText && <button type="button" class="button button-outline-light copy-address" data-copy-text={addressText}><SiteIcon name="copy" size={18} /> Copy address</button>}
+    </div>
   </div>
 </section>
 

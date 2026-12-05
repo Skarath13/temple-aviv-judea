@@ -271,12 +271,6 @@ p {
 	flex: 0 0 auto;
 	stroke-width: 1.8;
 }
-.arrow-link [data-icon] {
-	transition: transform 0.2s ease;
-}
-.arrow-link:hover [data-icon] {
-	transform: translateX(5px);
-}
 .arrow-link-light {
 	color: var(--white);
 }
@@ -2426,18 +2420,6 @@ html:not(.in-preview-frame) .tina-empty-events {
 	outline-offset: 3px;
 }
 
-/* A single entrance on the homepage; all reading content is visible by default. */
-.motion-ready .home-hero .hero-copy {
-	animation: hero-enter 0.45s ease-out;
-}
-@keyframes hero-enter {
-	from {
-		transform: translateY(8px);
-	}
-	to {
-		transform: none;
-	}
-}
 @keyframes menu-in {
 	from {
 		opacity: 0;
@@ -3008,7 +2990,6 @@ html:not(.in-preview-frame) .tina-empty-events {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.motion-ready .home-hero .hero-copy,
 	.mobile-menu nav {
 		animation: none;
 	}

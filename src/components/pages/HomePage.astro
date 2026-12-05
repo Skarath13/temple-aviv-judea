@@ -30,6 +30,7 @@ interface Props {
 const { page, site, eventSchedule } = Astro.props;
 const address = site.address!;
 const schedule = siteSchedule(site);
+const saturdayCloses = site.publicHours?.find((hours) => hours?.dayOfWeek === 'Saturday')?.closes ?? '';
 const upcomingEvents = selectUpcomingEvents(eventSchedule);
 const youtubeUrl = cmsYouTubeLink(site.youtube);
 const mapsUrl = cmsGoogleMapsLink(address.maps);
@@ -153,7 +154,7 @@ const heroVideoWebm = withBase(mobileHeroMedia.webm);
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="shell hero-content">
     <div class="hero-copy">
-      <h1><span data-tina-field={tinaField(hero, 'title')}>{hero.title}</span><br /><em data-tina-field={tinaField(hero, 'emphasis')}>{hero.emphasis}</em><br /><span data-tina-field={tinaField(hero, 'closing')}>{hero.closing}</span></h1>
+      <h1><span class="hero-line"><span data-tina-field={tinaField(hero, 'title')}>{hero.title}</span></span><span class="hero-line"><em data-tina-field={tinaField(hero, 'emphasis')}>{hero.emphasis}</em></span><span class="hero-line"><span data-tina-field={tinaField(hero, 'closing')}>{hero.closing}</span></span></h1>
       <p class="hero-desktop-detail" data-tina-field={tinaField(hero, 'intro')}>{hero.intro}</p>
       <div class="button-row">
         {visitUrl && <a class="button button-gold" href={visitUrl} data-tina-field={tinaField(heroActions, 'visitLabel')}>{heroActions.visitLabel}</a>}
@@ -194,16 +195,17 @@ const heroVideoWebm = withBase(mobileHeroMedia.webm);
 </script>
 
 <section class="schedule-strip" aria-label="Saturday schedule">
-  <div class="shell schedule-grid">
+  <div class="shell schedule-grid" data-schedule>
     <div class="schedule-heading">
       <span class="schedule-icon"><SiteIcon name="menorah" size={25} /></span>
       <span>
         <small data-tina-field={tinaField(scheduleHeading, 'eyebrow')}>{scheduleHeading.eyebrow}</small>
         <strong data-tina-field={tinaField(scheduleHeading, 'heading')}>{scheduleHeading.heading}</strong>
+        <span class="schedule-status" data-schedule-status data-closes={saturdayCloses} hidden></span>
       </span>
     </div>
     {schedule.map((item) => (
-      <div class="schedule-item" data-tina-field={tinaField(item)}>
+      <div class="schedule-item" data-schedule-item data-schedule-time={item.time} data-schedule-label={item.label} data-tina-field={tinaField(item)}>
         <strong data-tina-field={tinaField(item, 'time')}>{item.time}</strong>
         <span data-tina-field={tinaField(item, 'label')}>{item.label}</span>
         <small data-tina-field={tinaField(item, 'note')}>{item.note}</small>
@@ -233,7 +235,7 @@ const heroVideoWebm = withBase(mobileHeroMedia.webm);
       if (!value || !style) return null;
       return (
         <a class={`value-card ${style.className}`} href={cmsLink(style.href)}>
-          <img class="value-card-art" src={cmsImageSource(value.image)} alt="" width="720" height="640" loading="lazy" data-tina-field={tinaField(value, 'image')} />
+          <span class="value-card-frame"><img class="value-card-art" src={cmsImageSource(value.image)} alt="" width="720" height="640" loading="lazy" data-tina-field={tinaField(value, 'image')} /></span>
           <h3 data-tina-field={tinaField(value, 'title')}>{value.title}</h3>
           <p data-tina-field={tinaField(value, 'text')}>{value.text}</p>
         </a>

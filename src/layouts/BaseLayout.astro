@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import SiteIcon from '../components/SiteIcon.astro';
 import '../styles/global.css';
+import '../styles/motion.css';
 import { site as defaultSite, type SiteSettingsData } from '../data/site';
 import { createSiteStructuredData, serializeJsonLd } from '../lib/site-structured-data.mjs';
 import { navigationScrollScript } from '../lib/navigation-scroll.mjs';
@@ -83,7 +84,29 @@ const serializedStructuredData = serializeJsonLd(structuredData);
         'IntersectionObserver' in window &&
         !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ) {
-        document.documentElement.classList.add('motion-ready');
+        const root = document.documentElement;
+        root.classList.add('motion-ready', 'img-settle');
+        // Artwork and the map stay hidden only until their own load or error event.
+        const settle = (event) => {
+          const target = event.target;
+          if (target instanceof HTMLImageElement) target.classList.add('is-loaded');
+          else if (target instanceof HTMLIFrameElement) target.closest('.map-card')?.classList.add('is-loaded');
+        };
+        document.addEventListener('load', settle, true);
+        document.addEventListener('error', settle, true);
+        window.addEventListener('load', () => {
+          document.querySelectorAll('img').forEach((image) => {
+            if (image.complete) image.classList.add('is-loaded');
+          });
+        });
+        let heroSeen = true;
+        try {
+          heroSeen = sessionStorage.getItem('taj-hero-seen') === '1';
+        } catch {}
+        if (!heroSeen) {
+          root.classList.add('hero-intro');
+          setTimeout(() => root.classList.remove('hero-intro'), 1400);
+        }
       }
     </script>
     <meta name="description" content={description} />
@@ -221,6 +244,11 @@ const serializedStructuredData = serializeJsonLd(structuredData);
 
       observeUpcomingEvents();
       document.addEventListener('astro:page-load', observeUpcomingEvents);
+    </script>
+    <div class="toast-region" role="status" aria-live="polite"></div>
+    <template id="toast-check-icon"><SiteIcon name="check" size={18} /></template>
+    <script>
+      import '../lib/site-motion';
     </script>
     <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top"><SiteIcon name="arrow-up" size={22} /></button>
     <script is:inline>

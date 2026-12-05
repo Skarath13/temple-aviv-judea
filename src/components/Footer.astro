@@ -19,6 +19,7 @@ const { site } = Astro.props;
 const navItems = siteNavigation(site);
 const address = site.address!;
 const mapsUrl = cmsGoogleMapsLink(address.maps);
+const addressText = [address.street, address.city].filter(Boolean).join(', ');
 const phoneUrl = cmsLink(site.phoneHref);
 const emailUrl = cmsLink(`mailto:${site.email}`);
 const youtubeUrl = cmsYouTubeLink(site.youtube);
@@ -54,6 +55,7 @@ const publicHours = formatPublicHours(site.publicHours);
         {phoneUrl && <a href={phoneUrl} data-tina-field={tinaField(site, 'phone')}>{site.phone}</a>}
         {emailUrl && <a href={emailUrl} data-tina-field={tinaField(site, 'email')}>{site.email}</a>}
       </address>
+      {addressText && <button type="button" class="footer-copy-address copy-address" data-copy-text={addressText}>Copy address</button>}
       <div class="social-links">
         {youtubeUrl && <a href={youtubeUrl} target="_blank" rel="noreferrer" data-tina-field={tinaField(site, 'youtube')}><SiteIcon name="brand-youtube" size={18} /> YouTube</a>}
         {facebookUrl && <a href={facebookUrl} target="_blank" rel="noreferrer" data-tina-field={tinaField(site, 'facebook')}><SiteIcon name="brand-facebook" size={18} /> Facebook</a>}

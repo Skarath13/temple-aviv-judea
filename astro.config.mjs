@@ -101,6 +101,8 @@ const integrations = [
 				"brand-paypal",
 				"brand-youtube",
 				"calendar-event",
+				"check",
+				"copy",
 				"external-link",
 				"heart-handshake",
 				"jewish-star",
