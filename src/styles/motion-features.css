@@ -1,0 +1,172 @@
+/*
+ * Styles for the schedule status, copy-address toast and linked-card
+ * artwork. Their scripted motion lives in src/lib/site-motion.ts.
+ */
+/* 14. Saturday schedule: Next/Now chip and countdown. */
+.schedule-chip {
+	display: inline-flex;
+	align-items: center;
+	justify-self: start;
+	width: fit-content;
+	margin-top: 0.4rem;
+	padding: 0.1rem 0.6rem;
+	border-radius: 999px;
+	background: var(--gold);
+	color: var(--blue-deep);
+	font-size: 0.78rem;
+	font-weight: 700;
+	line-height: 1.5;
+}
+.schedule-item > strong {
+	grid-row: 1;
+	grid-column: 1;
+}
+.schedule-item .schedule-chip {
+	grid-row: 1;
+	grid-column: 1;
+	justify-self: end;
+	align-self: center;
+	margin: 0;
+	font-size: 0.78rem;
+}
+.sticky-card .schedule-chip {
+	margin: 0 0 0 0.6rem;
+	vertical-align: middle;
+}
+@media (max-width: 760px) {
+	.schedule-item .schedule-chip {
+		grid-row: 2;
+		justify-self: start;
+		align-self: start;
+		margin-top: 0.3rem;
+	}
+}
+.schedule-status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 0.3rem;
+	margin: 0.35rem 0 0;
+	color: var(--blue);
+	font-size: 0.9rem;
+	font-weight: 700;
+	line-height: 1.4;
+}
+.schedule-status[hidden] {
+	display: none;
+}
+.sticky-card .schedule-status {
+	margin: -0.5rem 0 1.5rem;
+	color: var(--gold-soft);
+	font-size: 1rem;
+}
+.schedule-status number-flow {
+	font-variant-numeric: tabular-nums;
+}
+
+/* 15. Copy address and its confirmation toast. */
+.copy-address {
+	cursor: pointer;
+}
+.footer-copy-address {
+	justify-self: start;
+	min-height: 2.75rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--gold-soft);
+	font: inherit;
+	font-size: 0.85rem;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+.location-actions {
+	display: flex;
+	flex: 0 0 auto;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+@media (max-width: 900px) {
+	.location-actions {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+}
+.location-actions .button {
+	white-space: nowrap;
+}
+.button-outline-light {
+	border-color: rgba(255, 255, 255, 0.85);
+	background: transparent;
+	color: var(--white);
+}
+.button-outline-light:hover {
+	background: rgba(255, 255, 255, 0.14);
+}
+.toast-region {
+	position: fixed;
+	z-index: 60;
+	left: 50%;
+	bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+	display: grid;
+	justify-items: center;
+	gap: 0.5rem;
+	width: max-content;
+	max-width: calc(100vw - 2rem);
+	translate: -50% 0;
+	pointer-events: none;
+}
+.toast {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.7rem 1.1rem;
+	border-radius: 999px;
+	border: 1px solid rgba(18, 61, 105, 0.15);
+	background: var(--cream);
+	color: var(--blue-deep);
+	font-size: 0.95rem;
+	font-weight: 700;
+	box-shadow: 0 12px 28px rgba(4, 25, 43, 0.28);
+}
+.toast [data-icon] {
+	color: var(--blue);
+}
+@media (max-width: 760px) {
+	/* Clear the back-to-top button. */
+	.toast-region {
+		bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+	}
+}
+
+/* 16. Linked artwork leans in inside its frame; the card itself stays still. */
+.value-card-frame {
+	display: block;
+	margin-bottom: 1.4rem;
+	overflow: hidden;
+	border-radius: var(--radius);
+}
+.value-card-frame .value-card-art {
+	margin-bottom: 0;
+	border-radius: 0;
+}
+.value-card-frame .value-card-art,
+.recordings-card > img {
+	transition: transform 0.7s var(--ease-out);
+}
+.value-card:hover .value-card-art,
+.value-card:focus-visible .value-card-art,
+.recordings-card:hover > img,
+.recordings-card:focus-visible > img {
+	transform: scale(1.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.value-card:hover .value-card-art,
+	.value-card:focus-visible .value-card-art,
+	.recordings-card:hover > img,
+	.recordings-card:focus-visible > img {
+		transform: none;
+	}
+}
